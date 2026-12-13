@@ -54,6 +54,9 @@ Adobe Fontsやモリサワなどの有料フォントでは、各社サイトの
 
 この項目では、すべてのOpenTypeフィーチャータグを指定できます。
 
+> [!TIP]
+> 各フィーチャータグの詳細については、[Adobeによる解説ページ](https://helpx.adobe.com/jp/fonts/web/language-support-and-opentype-features/open-type-syntax.html)をご参照ください。
+
 **入力例**
 
 ```text
