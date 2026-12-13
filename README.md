@@ -1,4 +1,4 @@
-# OpenTypeOption
+# OpenType機能プラグイン
 
 YMM4のテキストアイテムで、OpenType機能（OpenTypeフィーチャー）を利用できるようにするプラグインです。
 
