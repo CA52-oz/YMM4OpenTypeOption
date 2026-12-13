@@ -1,2 +1,0 @@
-# YMM4OpenTypeOption
-YMM4でOpenType機能を利用できるようにするプラグインです。
