@@ -170,17 +170,40 @@ internal sealed class TextOverrideRenderer : IDisposable
     BaseItem? FindTarget(Timeline timeline, EffectDescription desc)
     {
         var frame = desc.TimelinePosition.Frame;
-        BaseItem? sameLayer = null;
+        // 場面切り替えアイテム（TransitionItem）の前場面描画では、PickFrame は切り替え直前だが
+        // TimelinePosition.Frame は現在の再生フレームのまま渡されるため、
+        // アイテム開始フレーム＋長さでも照合する。
+        var expectedStart = frame - desc.ItemPosition.Frame;
+        var expectedLength = desc.ItemDuration.Frame;
+
+        BaseItem? exactSameLayer = null;
+        BaseItem? inRangeEffectMatch = null;
+        BaseItem? inRangeSameLayer = null;
+
         foreach (var item in timeline.Items)
         {
-            if (item is not (TextItem or VoiceItem) || item.Layer != desc.Layer || frame < item.Frame || item.Frame + item.Length <= frame)
+            if (item is not (TextItem or VoiceItem) || item.Layer != desc.Layer)
                 continue;
+
+            var isExactSpan = item.Frame == expectedStart && Math.Max(1, item.Length) == expectedLength;
+            var isInRange = frame >= item.Frame && frame < item.Frame + item.Length;
+            if (!isExactSpan && !isInRange)
+                continue;
+
             // ボイスアイテムの VideoEffects は字幕のエフェクト（個別設定 or キャラクター設定）を返す
-            if (((IVideoItem)item).VideoEffects.Any(x => ReferenceEquals(x, effect)))
+            var hasEffect = ((IVideoItem)item).VideoEffects.Any(x => ReferenceEquals(x, effect));
+            if (hasEffect && isExactSpan)
                 return (BaseItem)item;
-            sameLayer ??= (BaseItem)item;
+
+            if (isExactSpan)
+                exactSameLayer ??= (BaseItem)item;
+            else if (hasEffect)
+                inRangeEffectMatch ??= (BaseItem)item;
+            else
+                inRangeSameLayer ??= (BaseItem)item;
         }
-        return sameLayer;
+
+        return exactSameLayer ?? inRangeEffectMatch ?? inRangeSameLayer;
     }
 
     /// <summary>

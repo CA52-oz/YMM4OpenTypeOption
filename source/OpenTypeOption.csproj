@@ -9,7 +9,7 @@
 
 		<AssemblyName>OpenTypeOption</AssemblyName>
 		<RootNamespace>OpenTypeOption</RootNamespace>
-		<Version>1.0.0</Version>
+		<Version>1.0.1</Version>
 		<Authors>bluemistel</Authors>
 		<Product>OpenType機能</Product>
 		<Description>テキストにOpenType機能を適用するYMM4映像エフェクトプラグイン</Description>
@@ -70,14 +70,14 @@
 		<PropertyGroup>
 			<YmmeStageRoot>$(OutputPath)ymme</YmmeStageRoot>
 			<YmmeStage>$(YmmeStageRoot)\$(AssemblyName)</YmmeStage>
-			<YmmeOut>$(MSBuildProjectDirectory)\publish\$(AssemblyName).v.$(Version).ymme</YmmeOut>
+			<YmmeOut>$(MSBuildProjectDirectory)\..\publish\$(AssemblyName).v.$(Version).ymme</YmmeOut>
 		</PropertyGroup>
 		<RemoveDir Directories="$(YmmeStageRoot)" />
 		<MakeDir Directories="$(YmmeStage)" />
 		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(YmmeStage)" />
-		<Copy SourceFiles="README.txt" DestinationFolder="$(YmmeStage)" Condition="Exists('README.txt')" />
-		<Copy SourceFiles="LICENSE" DestinationFolder="$(YmmeStage)" Condition="Exists('LICENSE')" />
-		<MakeDir Directories="$(MSBuildProjectDirectory)\publish" />
+		<Copy SourceFiles="$(MSBuildProjectDirectory)\..\README.txt" DestinationFolder="$(YmmeStage)" Condition="Exists('$(MSBuildProjectDirectory)\..\README.txt')" />
+		<Copy SourceFiles="$(MSBuildProjectDirectory)\..\LICENSE" DestinationFolder="$(YmmeStage)" Condition="Exists('$(MSBuildProjectDirectory)\..\LICENSE')" />
+		<MakeDir Directories="$(MSBuildProjectDirectory)\..\publish" />
 		<Delete Files="$(YmmeOut)" />
 		<ZipDirectory SourceDirectory="$(YmmeStageRoot)" DestinationFile="$(YmmeOut)" Overwrite="true" />
 		<Message Text="✓ ymme package created: $(YmmeOut)" Importance="high" />
